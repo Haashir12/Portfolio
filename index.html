@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmood Shuaib Haashir Shah — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --deep: #0C1825;
+  --navy: #142238;
+  --accent: #22D3A8;
+  --accent-dim: rgba(34, 211, 168, 0.12);
+  --accent-glow: rgba(34, 211, 168, 0.25);
+  --bg: #F5F6F8;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --text-secondary: #64748B;
+  --border: #E2E8F0;
+  --display: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(12, 24, 37, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+.nav-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 60px;
+}
+.nav-logo {
+  font-family: var(--display); font-weight: 700; font-size: 1.1rem;
+  color: #fff; text-decoration: none; letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.6); text-decoration: none;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+.hamburger {
+  display: none; background: none; border: none; cursor: pointer;
+  width: 28px; height: 20px; position: relative; z-index: 110;
+}
+.hamburger span {
+  display: block; width: 100%; height: 2px; background: #fff;
+  position: absolute; left: 0; transition: 0.3s;
+}
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 9px; }
+.hamburger span:nth-child(3) { top: 18px; }
+.hamburger.open span:nth-child(1) { top: 9px; transform: rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(165deg, var(--deep) 0%, var(--navy) 50%, #0E2A3F 100%);
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 120px 24px 80px;
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.06;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-glow {
+  position: absolute; width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  top: 20%; right: -5%; pointer-events: none;
+  animation: drift 8s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-40px, 30px) scale(1.1); }
+}
+.hero-content {
+  max-width: 1120px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 2;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--accent); font-family: var(--display);
+  font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 28px; height: 2px; background: var(--accent);
+}
+.hero h1 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  color: #fff; line-height: 1.1; letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+.hero h1 .highlight {
+  background: linear-gradient(135deg, var(--accent), #5EEFC5);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.15rem; color: rgba(255,255,255,0.55);
+  max-width: 540px; line-height: 1.7; margin-bottom: 36px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 26px; border-radius: 8px;
+  font-family: var(--display); font-weight: 600;
+  font-size: 0.9rem; text-decoration: none;
+  transition: all 0.25s;
+}
+.btn-primary {
+  background: var(--accent); color: var(--deep);
+}
+.btn-primary:hover { background: #1EC99A; box-shadow: 0 4px 20px var(--accent-glow); }
+.btn-outline {
+  border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─── SECTIONS ─── */
+section { padding: 80px 24px; }
+.section-inner { max-width: 1120px; margin: 0 auto; }
+.section-label {
+  font-family: var(--display); font-weight: 600;
+  font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.02em; margin-bottom: 40px;
+  color: var(--text);
+}
+
+/* ─── ABOUT ─── */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  align-items: start;
+}
+.about-text p {
+  color: var(--text-secondary); font-size: 1rem; margin-bottom: 16px;
+}
+.about-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px;
+}
+.stat-card .num {
+  font-family: var(--display); font-weight: 700;
+  font-size: 1.8rem; color: var(--accent);
+  letter-spacing: -0.03em;
+}
+.stat-card .label {
+  font-size: 0.82rem; color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ─── EXPERIENCE ─── */
+.exp-section { background: var(--card); }
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.timeline-item {
+  display: grid; grid-template-columns: 160px 1fr; gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-date {
+  font-family: var(--display); font-weight: 600;
+  font-size: 0.85rem; color: var(--accent);
+  padding-top: 4px;
+}
+.timeline-role {
+  font-family: var(--display); font-weight: 700;
+  font-size: 1.15rem; margin-bottom: 2px;
+}
+.timeline-company {
+  font-size: 0.9rem; color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+.timeline-desc { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.timeline-desc li {
+  font-size: 0.9rem; color: var(--text-secondary);
+  padding-left: 18px; position: relative;
+}
+.timeline-desc li::before {
+  content: ''; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--accent);
+  position: absolute; left: 0; top: 8px;
+}
+
+/* ─── EDUCATION ─── */
+.edu-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.edu-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 28px;
+  position: relative; overflow: hidden;
+}
+.edu-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--accent), #5EEFC5);
+}
+.edu-card .degree {
+  font-family: var(--display); font-weight: 700;
+  font-size: 1.05rem; margin-bottom: 4px;
+}
+.edu-card .field {
+  font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px;
+}
+.edu-card .school {
+  font-family: var(--display); font-weight: 600;
+  font-size: 0.9rem; margin-bottom: 2px;
+}
+.edu-card .meta {
+  font-size: 0.82rem; color: var(--text-secondary);
+}
+.edu-badge {
+  display: inline-block; margin-top: 10px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600;
+  background: var(--accent-dim); color: var(--accent);
+}
+
+/* ─── SKILLS ─── */
+.skills-section { background: var(--deep); color: #fff; }
+.skills-section .section-title { color: #fff; }
+.skills-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.skill-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 28px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.skill-card:hover {
+  border-color: var(--accent);
+  background: rgba(34, 211, 168, 0.04);
+}
+.skill-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--accent-dim);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px; font-size: 1.2rem;
+}
+.skill-card h3 {
+  font-family: var(--display); font-weight: 700;
+  font-size: 1rem; margin-bottom: 10px;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tag {
+  font-size: 0.78rem; color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.06);
+  padding: 4px 10px; border-radius: 6px;
+}
+
+/* ─── PROJECTS ─── */
+.project-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+}
+.project-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 28px;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.project-card:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+.project-card h3 {
+  font-family: var(--display); font-weight: 700;
+  font-size: 1rem; margin-bottom: 8px;
+}
+.project-card p {
+  font-size: 0.88rem; color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-tag {
+  font-size: 0.75rem; font-weight: 500;
+  color: var(--accent); background: var(--accent-dim);
+  padding: 3px 9px; border-radius: 5px;
+}
+
+/* ─── CERTIFICATIONS ─── */
+.certs-section { background: var(--card); }
+.cert-list {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+}
+.cert-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 18px; border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+.cert-item:hover { border-color: var(--accent); }
+.cert-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0; margin-top: 6px;
+}
+.cert-item h4 {
+  font-family: var(--display); font-weight: 600;
+  font-size: 0.9rem; margin-bottom: 2px;
+}
+.cert-item p {
+  font-size: 0.8rem; color: var(--text-secondary);
+}
+
+/* ─── CONTACT / FOOTER ─── */
+.contact-section {
+  background: var(--deep); color: #fff;
+  text-align: center; padding: 80px 24px;
+}
+.contact-section .section-title { color: #fff; }
+.contact-links {
+  display: flex; justify-content: center; gap: 16px;
+  flex-wrap: wrap; margin-top: 32px;
+}
+.contact-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  font-size: 0.88rem; font-weight: 500;
+  transition: all 0.25s;
+}
+.contact-link:hover {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(34,211,168,0.06);
+}
+.footer {
+  text-align: center; padding: 20px 24px;
+  background: var(--deep);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.78rem; color: rgba(255,255,255,0.3);
+}
+
+/* ─── SVG ICONS ─── */
+.icon { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .about-grid, .edu-cards, .project-grid, .cert-list { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 640px) {
+  .nav-links {
+    position: fixed; top: 0; right: -100%; width: 260px; height: 100vh;
+    background: var(--deep); flex-direction: column;
+    padding: 80px 32px 32px; gap: 20px;
+    transition: right 0.3s;
+  }
+  .nav-links.open { right: 0; }
+  .hamburger { display: block; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .hero { min-height: auto; padding: 120px 24px 60px; }
+  section { padding: 60px 24px; }
+}
+
+/* ─── ANIMATION ─── */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { opacity: 1; transform: none; }
+  .hero-glow { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Haashir<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Data · Networks · Cloud</div>
+    <h1>Mahmood Shuaib<br><span class="highlight">Haashir Shah</span></h1>
+    <p class="hero-sub">Data analyst, network engineer, and developer building intelligent systems across data, cloud, and enterprise platforms.</p>
+    <div class="hero-actions">
+      <a href="mailto:m.s.haashirshah@gmail.com" class="btn btn-primary">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Get in Touch
+      </a>
+      <a href="https://linkedin.com/in/mahmood-haashir-shah-675282268" target="_blank" class="btn btn-outline">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <div class="section-title">Who I Am</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a self-motivated and determined technologist with a Bachelor's in Business Information Systems (Distinction) from Middlesex University and currently pursuing an MSc in Network Management and Cloud Computing.</p>
+        <p>My work spans data analytics, enterprise systems, network infrastructure, and application development. I thrive on bridging business requirements with technical solutions — whether that's building dashboards from ERP data, designing network architectures, or developing full-stack applications.</p>
+        <p>I bring a structured, detail-oriented approach to every project, with a track record of working across tools like SAP, Power BI, Python, and Cisco platforms to deliver measurable results.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="num">6+</div>
+          <div class="label">Technical projects delivered</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">10+</div>
+          <div class="label">Certifications earned</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">5+</div>
+          <div class="label">Programming languages</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">2</div>
+          <div class="label">Degrees (BSc + MSc)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-section">
+  <div class="section-inner">
+    <div class="section-label">Experience</div>
+    <div class="section-title">Where I've Worked</div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-date">2025 — 2026</div>
+        <div>
+          <div class="timeline-role">Data Analyst & Engineer</div>
+          <div class="timeline-company">THL</div>
+          <ul class="timeline-desc">
+            <li>Developed applications integrated with ERP and third-party systems for real-time business insights and reporting.</li>
+            <li>Performed data extraction, transformation, standardisation, and report creation across company databases in ERP systems.</li>
+            <li>Integrated ERP platforms (SAP BI, SAP S4 Hana, DataBricks) and third-party applications (Jira) into Power BI for real-time analysis.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-date">2025</div>
+        <div>
+          <div class="timeline-role">Business & Data Intern</div>
+          <div class="timeline-company">Gao Tek</div>
+          <ul class="timeline-desc">
+            <li>Carried out data visualisation and analysis of customer data, producing reports for stakeholders.</li>
+            <li>Maintained consistent platform management and support across the organisation.</li>
+            <li>Used Apollo for client identification, data management, and CRM operations.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Education</div>
+    <div class="section-title">Academic Background</div>
+    <div class="edu-cards">
+      <div class="edu-card fade-in">
+        <div class="degree">MSc Network Management & Cloud Computing</div>
+        <div class="field">Networking · Cloud Infrastructure · Systems</div>
+        <div class="school">Middlesex University</div>
+        <div class="meta">2025 — 2027 (Expected)</div>
+        <span class="edu-badge">Year 1 Completed</span>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="degree">BSc Business Information Systems</div>
+        <div class="field">Data · Systems Analysis · Development</div>
+        <div class="school">Middlesex University</div>
+        <div class="meta">2022 — 2025</div>
+        <span class="edu-badge">Distinction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <div class="section-title">Technical Expertise</div>
+    <div class="skills-grid">
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🤖</div>
+        <h3>AI & Machine Learning</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">LLM Deployment (Ollama, vLLM)</span>
+          <span class="skill-tag">RAG Operations</span>
+          <span class="skill-tag">NLP</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Regression Models</span>
+          <span class="skill-tag">API Integration</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📊</div>
+        <h3>Data Analysis & BI</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">R</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Weka</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">SAS Analytics</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🗄️</div>
+        <h3>Databases & ERP</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL (Advanced)</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">SQLite</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">SAP BI / S4 Hana</span>
+          <span class="skill-tag">Odoo ERP</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🌐</div>
+        <h3>Networking & Cloud</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Network Fundamentals</span>
+          <span class="skill-tag">Cisco Packet Tracer</span>
+          <span class="skill-tag">Cisco Modeling Labs</span>
+          <span class="skill-tag">Troubleshooting</span>
+          <span class="skill-tag">Cloud Computing</span>
+          <span class="skill-tag">Docker</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">💻</div>
+        <h3>Web & App Development</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML / CSS / JavaScript</span>
+          <span class="skill-tag">Flutter</span>
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Zoho Creator</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🔒</div>
+        <h3>Cybersecurity & OS</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Cisco Cybersecurity</span>
+          <span class="skill-tag">Intrusion Detection</span>
+          <span class="skill-tag">Socket Programming</span>
+          <span class="skill-tag">Operating Systems</span>
+          <span class="skill-tag">Network Security</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🎨</div>
+        <h3>Design & Prototyping</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Marvel</span>
+          <span class="skill-tag">Canvas</span>
+          <span class="skill-tag">UX/UI Design</span>
+          <span class="skill-tag">User Research</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📐</div>
+        <h3>Systems & Analysis</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">UML Diagrams</span>
+          <span class="skill-tag">Business Process Modelling</span>
+          <span class="skill-tag">Requirements Alignment</span>
+          <span class="skill-tag">DataBricks</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📋</div>
+        <h3>Project Management</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Trello</span>
+          <span class="skill-tag">ProjectLibre</span>
+          <span class="skill-tag">Agile Workflows</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Projects</div>
+    <div class="section-title">Things I've Built</div>
+    <div class="project-grid">
+
+      <div class="project-card fade-in">
+        <h3>AI-Powered Intrusion Detection System</h3>
+        <p>Built an intelligent intrusion detection system using machine learning and socket programming that monitors incoming network traffic and classifies it as normal or malicious in real time.</p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Machine Learning</span>
+          <span class="project-tag">Networking</span>
+          <span class="project-tag">Socket Programming</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <h3>AI Chatbot for Cuisine Recommendation</h3>
+        <p>A hybrid recommendation system combining rule-based logic with NLP, providing personalised meal recommendations based on real-time data. Currently in development.</p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">NLP</span>
+          <span class="project-tag">AI</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <h3>Gesture Authentication Mechanism</h3>
+        <p>Proposed a novel gesture-based authentication approach to improve security and user convenience, grounded in research on existing security mechanisms. Presented at Seeds 2nd Conference.</p>
+        <div class="project-tags">
+          <span class="project-tag">Security</span>
+          <span class="project-tag">UX Research</span>
+          <span class="project-tag">Authentication</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <h3>ML Price Prediction Model</h3>
+        <p>Generated a regression model for predicting dynamic prices of resources across different industries, leveraging historical data patterns.</p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Regression</span>
+          <span class="project-tag">Data Analysis</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <h3>App Prototype for Online Trade</h3>
+        <p>Designed a platform enabling users to trade second-hand apparel using Figma and Marvel for high-fidelity prototyping and user testing.</p>
+        <div class="project-tags">
+          <span class="project-tag">Figma</span>
+          <span class="project-tag">Marvel</span>
+          <span class="project-tag">UX/UI</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <h3>E-Commerce Bakery Website</h3>
+        <p>Built a full-stack e-commerce bakery website in a team of five, using HTML/CSS/JavaScript for the front-end and MySQL, XAMP, and PHP for the back-end.</p>
+        <div class="project-tags">
+          <span class="project-tag">HTML/CSS/JS</span>
+          <span class="project-tag">PHP</span>
+          <span class="project-tag">MySQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="certs-section">
+  <div class="section-inner">
+    <div class="section-label">Certifications</div>
+    <div class="section-title">Credentials & Training</div>
+    <div class="cert-list">
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>Python & R Essential Training</h4>
+          <p>DataCamp — Basic & Intermediate</p>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>SQL Essential & Advanced Training</h4>
+          <p>Basic, Intermediate & Advanced — PostgreSQL, MySQL, SQLite</p>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>HTML, CSS & JavaScript Training</h4>
+          <p>Basic, Intermediate & Advanced</p>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>UX/UI Design Training</h4>
+          <p>LinkedIn Learning</p>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>SAS Analytics Certification</h4>
+          <p>Data Analysis completion</p>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>Cisco Cybersecurity Standard Training</h4>
+          <p>Basic & Intermediate</p>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>Networking Standard Training</h4>
+          <p>Essential networking concepts</p>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>Odoo ERP System Training</h4>
+          <p>Implementation & usage</p>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>Zoho Creator Platform</h4>
+          <p>Low-code platform usage</p>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-dot"></div>
+        <div>
+          <h4>Seeds 2nd Conference</h4>
+          <p>Research presentation on security & authentication</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <div class="section-title">Let's Connect</div>
+    <p style="color: rgba(255,255,255,0.5); max-width: 440px; margin: 0 auto;">Open to opportunities in data analytics, network engineering, cloud computing, and software development.</p>
+    <div class="contact-links">
+      <a href="mailto:m.s.haashirshah@gmail.com" class="contact-link">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/></svg>
+        m.s.haashirshah@gmail.com
+      </a>
+      <a href="tel:050-5705947" class="contact-link">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
+        050-5705947
+      </a>
+      <a href="https://linkedin.com/in/mahmood-haashir-shah-675282268" target="_blank" class="contact-link">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" fill="currentColor"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  &copy; 2026 Mahmood Shuaib Haashir Shah. All rights reserved.
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
